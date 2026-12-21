@@ -112,13 +112,14 @@ function render(){
      ["Frações — operações básicas","X1RmI4lXsvI"],
      ["Conjuntos numéricos","Dm7BK_qLIRQ"],
      ["Máximo divisor comum (MDC)","8Ygmq398AfY"],
-     ["Mínimo múltiplo comum (MMC)","0xrfG45Vh30"]
+     ["Mínimo múltiplo comum (MMC)","0xrfG45Vh30"],
+     ["Frações e Números Decimais — Tudo pro ENEM em 24h","ZhinYiA6TEw",1583]
     ];
-    videos.forEach(([title,id])=>{
+    videos.forEach(([title,id,start])=>{
      const item=document.createElement("section");item.className="lesson";
      const heading=document.createElement("h3");heading.textContent=title;
-     const frame=document.createElement("iframe");frame.src="https://www.youtube-nocookie.com/embed/"+id;frame.title=title;frame.loading="lazy";frame.referrerPolicy="strict-origin-when-cross-origin";frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";frame.allowFullscreen=true;
-     const link=document.createElement("a");link.href="https://www.youtube.com/watch?v="+id;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Não carregou? Abrir no YouTube";
+     const frame=document.createElement("iframe");frame.src="https://www.youtube-nocookie.com/embed/"+id+(start?"?start="+start:"");frame.title=title;frame.loading="lazy";frame.referrerPolicy="strict-origin-when-cross-origin";frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";frame.allowFullscreen=true;
+     const link=document.createElement("a");link.href="https://www.youtube.com/watch?v="+id+(start?"&t="+start+"s":"");link.target="_blank";link.rel="noopener noreferrer";link.textContent="Não carregou? Abrir no YouTube";
      item.append(heading,frame,link);lessons.appendChild(item);
     });
     const note=document.createElement("p");note.className="lesson-note";note.textContent="As videoaulas são de canais externos. O carregamento depende da conexão e das permissões do YouTube.";
